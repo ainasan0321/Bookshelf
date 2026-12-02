@@ -1,66 +1,156 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 提供Bladeテンプレート — BookShelf（書籍レビューアプリ）
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+## このリポジトリについて
 
-## About Laravel
+本リポジトリは、模擬案件「BookShelf（書籍レビューアプリ）」で使用する **提供済みBladeテンプレートおよびフロントエンドリソース（CSS / JS）** を配布するためのリポジトリです。
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+受講生は、本リポジトリの `resources/` ディレクトリを自分のLaravelプロジェクトに移入して使用します。
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+> **注意:** このリポジトリ単体ではアプリケーションとして動作しません。受講生が作成するLaravelプロジェクトに `resources/` を移入して初めて機能します。
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## ブランチ構成
 
-## Learning Laravel
+| ブランチ | 用途 | 移入タイミング |
+|---|---|---|
+| `basic` | 基本機能用テンプレート | 基本機能の実装開始時 |
+| `advanced` | 応用機能用テンプレート | 基本機能完了後、応用機能の着手時 |
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+### basic → advanced での主な変更点
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+- **追加**: `resources/views/reports/index.blade.php`（マイ読書レポート画面）
+- **追加**: `resources/views/notifications/index.blade.php`（通知一覧画面）
+- **追加**: `resources/views/reading-plans/`（読書計画の一覧・作成・編集画面）
+- **変更**: `resources/views/books/index.blade.php`（キーワード検索・ジャンルフィルタ・ソート追加）
+- **変更**: `resources/views/books/create.blade.php`（ISBN検索フォーム追加）
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## 使い方
 
-## Laravel Sponsors
+### Step 1: 基本機能の実装開始時（basic ブランチ）
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+#### 1. リポジトリをクローン
 
-### Premium Partners
+ターミナルで、自分のLaravelプロジェクトとは **別の場所** に以下を実行します。
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
+```bash
+git clone -b basic https://github.com/coachtech-prepared-file/Preparedblade-mockcase-BookShelf.git
+```
 
-## Contributing
+#### 2. Finder（またはエクスプローラー）でフォルダを開く
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```bash
+open Preparedblade-mockcase-BookShelf   # macOS の場合
+```
 
-## Code of Conduct
+Windows の場合はエクスプローラーでクローン先のフォルダを開いてください。
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+#### 3. resources/ を自分のプロジェクトに移入
 
-## Security Vulnerabilities
+クローンしたフォルダ内の `resources/` を、自分のLaravelプロジェクトの `resources/` に **上書き** でコピー（またはドラッグ＆ドロップ）してください。
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+#### 4. クローンしたフォルダの削除
 
-## License
+移入が完了したら、クローンした `Preparedblade-mockcase-BookShelf` フォルダは不要です。
+Finder（またはエクスプローラー）上でゴミ箱に移動してください。
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+### Step 2: 応用機能の着手時（advanced ブランチ）
+
+基本機能の実装が完了し応用機能に着手する際に、**advanced ブランチ** から `resources/` を再取得します。
+
+手順は Step 1 と同様ですが、クローン時のブランチを `advanced` に変更してください。
+
+```bash
+git clone -b advanced https://github.com/coachtech-prepared-file/Preparedblade-mockcase-BookShelf.git
+```
+
+以降は Step 1 の手順 2〜4 と同じです。`resources/` を上書きで移入してください。
+
+---
+
+<details>
+<summary>補足: コマンドのみで移入する方法</summary>
+
+GUI を使わず、コマンドだけで移入することもできます。
+
+```bash
+# 自分のプロジェクトの親ディレクトリで実行（basic の場合）
+git clone -b basic https://github.com/coachtech-prepared-file/Preparedblade-mockcase-BookShelf.git temp-blade
+
+# resources/ を自分のプロジェクトに上書きコピー
+cp -r temp-blade/resources/ your-project/resources/
+
+# 不要になったクローンを削除
+rm -rf temp-blade
+```
+
+> **【重要】`rm -rf` の取り扱いについて**
+>
+> `rm -rf` は、指定したディレクトリを **確認なしで完全に削除** するコマンドです。
+> **誤ったパスを指定すると、自分のプロジェクトや重要なファイルが取り返しのつかない形で削除されます。**
+>
+> - 実行前に、削除対象のパス（上記例では `temp-blade`）が正しいことを **必ず** 確認してください
+> - パスに自信がない場合は、上記 GUI での削除（ゴミ箱に移動）を強く推奨します
+
+</details>
+
+## 含まれるファイル一覧
+
+```
+resources/
+├── css/
+│   └── app.css
+├── js/
+│   └── app.js
+└── views/
+    ├── auth/
+    │   ├── login.blade.php
+    │   └── register.blade.php
+    ├── books/
+    │   ├── _form.blade.php
+    │   ├── create.blade.php
+    │   ├── edit.blade.php
+    │   ├── index.blade.php
+    │   └── show.blade.php
+    ├── components/
+    │   ├── app-layout.blade.php
+    │   ├── application-logo.blade.php
+    │   ├── auth-session-status.blade.php
+    │   ├── danger-button.blade.php
+    │   ├── dropdown-link.blade.php
+    │   ├── dropdown.blade.php
+    │   ├── guest-layout.blade.php
+    │   ├── input-error.blade.php
+    │   ├── input-label.blade.php
+    │   ├── modal.blade.php
+    │   ├── nav-link.blade.php
+    │   ├── primary-button.blade.php
+    │   ├── responsive-nav-link.blade.php
+    │   ├── secondary-button.blade.php
+    │   └── text-input.blade.php
+    ├── favorites/
+    │   └── index.blade.php
+    ├── genres/
+    │   ├── create.blade.php
+    │   ├── edit.blade.php
+    │   ├── index.blade.php
+    │   └── show.blade.php
+    ├── layouts/
+    │   └── navigation.blade.php
+    ├── notifications/            ← advanced ブランチのみ
+    │   └── index.blade.php
+    ├── ranking/
+    │   └── index.blade.php
+    ├── reading-plans/            ← advanced ブランチのみ
+    │   ├── create.blade.php
+    │   ├── edit.blade.php
+    │   └── index.blade.php
+    ├── reports/                  ← advanced ブランチのみ
+    │   └── index.blade.php
+    ├── reviews/
+    │   └── edit.blade.php
+    └── welcome.blade.php
+```
+
+## 注意事項
+
+- このリポジトリ単体では動作しません。受講生が作成するLaravelプロジェクトに `resources/` を移入して使用してください。
+- フロントエンドの環境構築（Vite, Tailwind CSS, Alpine.js 等）は、要件シートの「環境構築手順」シートを参照してください。
