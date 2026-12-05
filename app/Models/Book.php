@@ -18,4 +18,6 @@ class Book extends Model
         'description',
         'image_url'
     ];
+
+    
 }

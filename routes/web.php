@@ -22,6 +22,7 @@ use App\Http\Controllers\RankingController;
 Route::middleware('auth')->group(function () {
 // 書籍
     Route::get('/books/create', [BookController::class, 'create'])->name('books.create');
+    Route::post('/books', [BookController::class, 'store'])->name('books.store');
 
 // ジャンル
     Route::get('/genres', [GenreController::class, 'index'])->name('genres.index');
