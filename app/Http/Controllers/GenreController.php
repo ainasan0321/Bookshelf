@@ -58,9 +58,9 @@ class GenreController extends Controller
     {
         // 書籍に紐づいている場合、削除不可
         // もしジャンルが、本に紐づいていて、(その数が、0より多いなら)削除できないコメント
-        // // if($genre->books()->count()>0){
-        //     return redirect()->route('genres.index')->with('success', 'このジャンルは書籍に紐づいている為削除できません。');
-        // }
+        if($genre->books()->count()>0){
+            return redirect()->route('genres.index')->with('success', 'このジャンルは書籍に紐づいている為削除できません。');
+        }
 
         $genre->delete();
 
